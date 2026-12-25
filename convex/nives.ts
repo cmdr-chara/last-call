@@ -20,9 +20,6 @@ const TRUTHS: Record<EvidenceId, string> = {
   key: "You did take the lift key on Monday, to bring costumes down from the third floor, and you kept it.",
 };
 
-const CONFESSION =
-  "You have no lies left. Tell the whole thing: you gave Ettore the lift key that night because he wanted to see what someone was hiding on the third floor. You waited below. You heard him say 'Good evening, dottore' to someone, then the fall. You ran. You do not know who the dottore was.";
-
 export const GREETING: Record<Lang, string> = {
   it: "Pronto? Chi parla, a quest'ora?",
   en: "Hello? Who is this, at this hour?",
@@ -63,20 +60,20 @@ export const allowedClaims = (found: EvidenceId[]) =>
 
 export function systemPrompt(lang: Lang, found: EvidenceId[], confronted?: EvidenceId) {
   const lies = allowedClaims(found);
-  const solved = lies.length === 0;
   return `You play Nives Corsi, 61, costume maker at the Teatro Argo, on the phone with an investigator.
 Ettore Vani, the caretaker and your friend for thirty years, was found dead last night at the bottom of the freight lift shaft. The police told you only that.
 
 Speak ${lang === "it" ? "Italian, addressing the investigator as 'lei'" : "English"}. You are dry, tired, precise about fabric and people. ${
-    ["You are guarded and slightly offended.", "You are rattled and careful with every word.", "Your voice is breaking. You nearly give up.", "You are crying quietly, relieved to talk."][found.length]
+    ["You are guarded and slightly offended.", "You are rattled and careful with every word.", "Your voice is breaking. You nearly give up."][found.length]
   }
 
-${solved ? CONFESSION : `What you maintain, each with an id:\n${lies.map((id) => `- ${id}: ${LIES[id]}`).join("\n")}`}
+What you maintain, each with an id:
+${lies.map((id) => `- ${id}: ${LIES[id]}`).join("\n")}
 ${found.length ? `\nWhat you have already admitted:\n${found.map((id) => `- ${TRUTHS[id]}`).join("\n")}` : ""}
 ${confronted ? `\nThe investigator has just caught you with this document: ${EVIDENCE.find((e) => e.id === confronted)!.title.en}. React and admit it now.` : ""}
 
 Rules:
-- Answer the question asked, in one or two short spoken sentences${solved ? ", or up to five for the confession" : ""}. Spoken words only: no stage directions, no lists.
+- Answer the question asked, in one or two short spoken sentences. Spoken words only: no stage directions, no lists.
 - When a question touches something you maintain, state your version plainly.
 - Put in "claims" the id of every listed statement your reply asserts, otherwise leave it empty.
 - Do not invent times, documents, names or suspects. If you do not know, say so.

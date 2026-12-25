@@ -8,6 +8,7 @@
   import { CALL_MS, EVIDENCE, MAX_QUESTION_CHARS, type EvidenceId, type Lang } from "./lib/case";
   import { Listener, Speaker } from "./lib/phone";
   import { COPY } from "./lib/text";
+  import Phone from "./Phone.svelte";
   import Wave from "./Wave.svelte";
 
   const convex = new ConvexClient(import.meta.env.VITE_CONVEX_URL);
@@ -177,10 +178,13 @@
   <main class="intro">
     <button class="quiet language" onclick={() => (lang = lang === "it" ? "en" : "it")}>{t.language}</button>
     <h1>{t.title}</h1>
-    <p>{t.brief}</p>
-    <p class="goal">{t.goal}</p>
-    <button class="primary" onclick={dial} disabled={dialing}>{dialing ? t.calling : t.call}</button>
-    <p class="notice" role="status">{notice}</p>
+    <div class="case">
+      <p>{t.brief}</p>
+      <p class="goal">{t.goal}</p>
+      <button class="primary" onclick={dial} disabled={dialing}>{dialing ? t.calling : t.call}</button>
+      <p class="notice" role="status">{notice}</p>
+    </div>
+    <Phone lifted={dialing} label={t.phone} />
   </main>
 {:else}
   <main class="desk">

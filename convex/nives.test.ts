@@ -14,5 +14,5 @@ test("malformed replies are rejected", () => {
 test("the model never sees a truth the player has not uncovered", () => {
   expect(systemPrompt("it", [])).not.toMatch(/dottore|by taxi|frightened/);
   expect(systemPrompt("it", ["phone"])).not.toMatch(/dottore|by taxi/);
-  expect(systemPrompt("it", ["phone", "taxi", "key"])).toMatch(/dottore/);
+  expect(systemPrompt("it", ["phone", "taxi"])).not.toMatch(/dottore/);
 });

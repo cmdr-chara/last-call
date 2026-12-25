@@ -44,6 +44,10 @@ export const reply = internalAction({
   handler: async (ctx, args) => {
     const call = await ctx.runQuery(internal.calls.context, { call: args.call });
     if (!call) return;
+    if (args.confronted && allowedClaims(call.found).length === 0) {
+      await ctx.runMutation(internal.calls.answer, { call: args.call, text: CONFESSION_LINE[call.lang], claims: [] });
+      return;
+    }
     let result: ReturnType<typeof parseReply> = null;
     try {
       const messages = call.lines.map((line) =>
@@ -58,7 +62,7 @@ export const reply = internalAction({
         headers: { Authorization: key(), "Content-Type": "application/json" },
         signal: AbortSignal.timeout(20_000),
         body: JSON.stringify({
-          model: process.env.NIVES_MODEL ?? "assemblyai-gemma-4-31b",
+          model: process.env.NIVES_MODEL ?? "gemma-4-31b",
           max_tokens: 500,
           messages: [{ role: "system", content: systemPrompt(call.lang, call.found, args.confronted) }, ...messages],
           response_format: {
@@ -84,11 +88,7 @@ export const reply = internalAction({
     } catch (error) {
       console.error(error);
     }
-    const scripted = !args.confronted
-      ? FALLBACK[call.lang]
-      : allowedClaims(call.found).length
-        ? ADMISSION[args.confronted][call.lang]
-        : CONFESSION_LINE[call.lang];
+    const scripted = args.confronted ? ADMISSION[args.confronted][call.lang] : FALLBACK[call.lang];
     await ctx.runMutation(internal.calls.answer, { call: args.call, ...(result ?? { text: scripted, claims: [] }) });
   },
 });

@@ -1,28 +1,30 @@
 <script lang="ts">
+  import { coil } from "./lib/cord";
   import type { Speaker } from "./lib/phone";
 
   let { speaker, active }: { speaker?: Speaker; active: boolean } = $props();
-  let canvas: HTMLCanvasElement;
+
+  const WIDTH = 480;
+  const CELLS = 48;
+  const line = (levels: number[]) =>
+    coil(8, WIDTH - 8, () => 32, (x) => 7 + 22 * (levels[Math.floor((x / WIDTH) * CELLS)] ?? 0), 11);
+  const flat = line([]);
+  let path = $state(flat);
 
   $effect(() => {
-    const context = canvas.getContext("2d")!;
-    const levels = new Array<number>(60).fill(0);
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
-    const draw = () => {
+    if (!active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const levels = new Array<number>(CELLS).fill(0);
+    let frame = requestAnimationFrame(function draw() {
       levels.shift();
-      levels.push(active && !still ? (speaker?.level() ?? 0) : 0);
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = "#f3b34c";
-      levels.forEach((level, index) => {
-        const height = Math.max(3, level * canvas.height);
-        context.fillRect(index * 8, (canvas.height - height) / 2, 4, height);
-      });
-      if (active || levels.some((level) => level > 0)) frame = requestAnimationFrame(draw);
+      levels.push(Math.min(1, (speaker?.level() ?? 0) * 1.6));
+      path = line(levels);
+      frame = requestAnimationFrame(draw);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      path = flat;
     };
-    draw();
-    return () => cancelAnimationFrame(frame);
   });
 </script>
 
-<canvas bind:this={canvas} width="480" height="72" aria-hidden="true"></canvas>
+<svg class="wave" viewBox="0 0 {WIDTH} 64" aria-hidden="true"><path d={path} /></svg>
