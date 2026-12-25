@@ -122,7 +122,7 @@ export class Listener {
     });
     if (this.#closed) return this.close();
     this.#context = new AudioContext({ sampleRate: MIC_RATE });
-    await this.#context.audioWorklet.addModule("/mic-worklet.js");
+    await this.#context.audioWorklet.addModule(`${import.meta.env.BASE_URL}mic-worklet.js`);
     if (this.#closed) return this.close();
     const query = new URLSearchParams({
       token,

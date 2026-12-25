@@ -20,6 +20,7 @@ export default defineSchema({
     events: v.array(v.string()),
     active: v.optional(person),
     callNumber: v.number(),
+    voiceCall: v.optional(v.number()),
     ringing: v.optional(person),
     mistakes: v.number(),
     callMistakes: v.optional(v.number()),

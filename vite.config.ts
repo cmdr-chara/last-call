@@ -2,6 +2,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig, loadEnv } from "vite";
 
 export default defineConfig(({ mode }) => ({
+  base: "./",
   plugins: [svelte()],
   server: {
     port: 5199,

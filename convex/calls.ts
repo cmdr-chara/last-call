@@ -9,7 +9,8 @@ import {
   type Claim, type EvidenceId,
 } from "./story";
 
-const DAILY_GAMES = 300;
+const DAILY_GAMES = 100;
+const MAX_CALLS = 40;
 const MAX_QUESTIONS = 120;
 const PENDING_MS = 30_000;
 const RING_DELAY_MS = 5_000;
@@ -75,6 +76,7 @@ async function onPhone(ctx: MutationCtx, id: Id<"games">) {
 
 async function connect(ctx: MutationCtx, game: Doc<"games">, person: Person, line: Line) {
   const callNumber = game.callNumber + 1;
+  if (callNumber > MAX_CALLS) throw new ConvexError("ended");
   await ctx.db.patch(game._id, { active: person, callNumber, ringing: undefined, pendingSince: undefined, callMistakes: 0 });
   await say(ctx, game, line, callNumber);
 }
@@ -199,6 +201,15 @@ export const expire = internalMutation({
     const game = await ctx.db.get(args.game);
     if (game?.status !== "live") return;
     await ctx.db.patch(game._id, { status: "accusing", active: undefined, ringing: undefined, pendingSince: undefined });
+  },
+});
+
+export const claimVoice = internalMutation({
+  args: { game: v.id("games") },
+  handler: async (ctx, args) => {
+    const game = await ctx.db.get(args.game);
+    if (!game?.active || game.status !== "live" || game.voiceCall === game.callNumber) throw new ConvexError("ended");
+    await ctx.db.patch(game._id, { voiceCall: game.callNumber });
   },
 });
 

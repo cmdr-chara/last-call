@@ -65,8 +65,7 @@ const listOf = (ids: string[]) => ({ type: "array", items: { type: "string", enu
 export const tokens = action({
   args: { game: v.id("games") },
   handler: async (ctx, args): Promise<{ listen: string; speak: string }> => {
-    const game = await ctx.runQuery(internal.calls.context, args);
-    if (!game?.active) throw new ConvexError("ended");
+    await ctx.runMutation(internal.calls.claimVoice, args);
     const [listen, speak] = await Promise.all([mint("streaming"), mint("tts")]);
     return { listen, speak };
   },

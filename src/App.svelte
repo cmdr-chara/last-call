@@ -251,6 +251,7 @@
       <p>{t.brief}</p>
       <p class="goal">{t.goal}</p>
       <button class="primary" onclick={begin} disabled={busy}>{busy ? t.starting : t.begin}</button>
+      <p class="privacy">{t.privacy}</p>
       <p class="notice" role="status">{notice}</p>
     </div>
     <Phone lifted={busy} label={t.phone} />
