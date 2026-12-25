@@ -16,7 +16,7 @@
 
   const convex = new ConvexClient(import.meta.env.DEV ? location.origin : import.meta.env.VITE_CONVEX_URL);
 
-  let lang = $state<Lang>(navigator.language.startsWith("it") ? "it" : "en");
+  let lang = $state<Lang>(localStorage.getItem("lang") === "it" ? "it" : "en");
   let gameId = $state<Id<"games">>();
   let game = $state.raw<Game | null>(null);
   let selected = $state<Person>("nives");
@@ -66,6 +66,11 @@
     if (step !== "doc") return t.guide[step];
     return t.guide.doc(game?.docs.find((doc) => doc.id === game?.guide?.doc)?.title ?? "");
   });
+
+  function switchLanguage() {
+    lang = lang === "it" ? "en" : "it";
+    localStorage.setItem("lang", lang);
+  }
 
   function endGuide() {
     guided = false;
@@ -240,7 +245,7 @@
 
 {#if !game}
   <main class="intro">
-    <button class="quiet language" onclick={() => (lang = lang === "it" ? "en" : "it")}>{t.language}</button>
+    <button class="quiet language" onclick={switchLanguage}>{t.language}</button>
     <h1>{t.title}</h1>
     <div class="case">
       <p>{t.brief}</p>
