@@ -36,6 +36,14 @@ const it = {
   timeUp: "Il tempo è scaduto. La polizia vuole un nome.",
   accusePerson: (name: string) => `Accusa ${name}`,
   cancel: "Continua a indagare",
+  guide: {
+    call: "Comincia da Nives: premi Chiama Nives Corsi.",
+    ask: "Chiedile dov'era ieri sera. Parla al microfono oppure scrivi la domanda.",
+    line: "Questa risposta non torna con i tuoi documenti. Clicca la frase evidenziata.",
+    doc: (title: string) => `Ora clicca il documento che la smentisce: ${title}.`,
+    free: "Hai trovato la prima bugia. Continua a fare domande, oppure riattacca e chiama un altro. Quando sai chi è stato, riattacca e premi Accusa.",
+    skip: "Salta la guida", done: "Ho capito",
+  },
   lies: "Bugie smascherate", mistakes: "Accuse sbagliate", again: "Nuova partita",
   endings: {
     solved: {
@@ -93,6 +101,14 @@ const en: typeof it = {
   timeUp: "Time is up. The police want a name.",
   accusePerson: (name) => `Accuse ${name}`,
   cancel: "Keep investigating",
+  guide: {
+    call: "Start with Nives: press Call Nives Corsi.",
+    ask: "Ask her where she was last night. Speak into the microphone or type your question.",
+    line: "This answer doesn't match your documents. Click the highlighted statement.",
+    doc: (title) => `Now click the document that disproves it: ${title}.`,
+    free: "You caught your first lie. Keep asking questions, or hang up and call someone else. When you know who did it, hang up and press Accuse.",
+    skip: "Skip the guide", done: "Got it",
+  },
   lies: "Lies caught", mistakes: "Wrong accusations", again: "New game",
   endings: {
     solved: {

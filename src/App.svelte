@@ -53,6 +53,25 @@
     !active ? t.idle : speaking ? t.speaking : game?.thinking ? t.thinking : !hasMic ? t.typing : muted ? t.muted : t.listening,
   );
 
+  let guided = $state(localStorage.getItem("guide") !== "done");
+  const step = $derived.by(() => {
+    if (!guided || !game || game.status !== "live") return;
+    if (game.found > 0) return "free";
+    if (!active) return "call";
+    if (game.guide) return picked === game.guide.line ? "doc" : "line";
+    if (active === "nives") return "ask";
+  });
+  const guideText = $derived.by(() => {
+    if (!step) return "";
+    if (step !== "doc") return t.guide[step];
+    return t.guide.doc(game?.docs.find((doc) => doc.id === game?.guide?.doc)?.title ?? "");
+  });
+
+  function endGuide() {
+    guided = false;
+    localStorage.setItem("guide", "done");
+  }
+
   const timer = setInterval(() => (now = Date.now()), 250);
   onDestroy(() => {
     clearInterval(timer);
@@ -261,6 +280,13 @@
       {/if}
     </header>
 
+    {#if step}
+      <aside class="guide">
+        <p role="status">{guideText}</p>
+        <button onclick={endGuide}>{step === "free" ? t.guide.done : t.guide.skip}</button>
+      </aside>
+    {/if}
+
     <section class="notebook">
       <nav aria-label={t.people}>
         {#each people as person (person)}
@@ -278,7 +304,7 @@
             {#if line.who === "person"}
               <button
                 aria-pressed={picked === line.id}
-                class={{ caught: line.caughtBy.length }}
+                class={{ caught: line.caughtBy.length, cue: step === "line" && line.id === game.guide?.line }}
                 disabled={!onCall}
                 onclick={() => (picked = picked === line.id ? undefined : line.id)}
               >{line.text}</button>
@@ -297,7 +323,7 @@
           <p class="hot" role="alert">{t.ringing(PEOPLE[ringing].name)}</p>
           <button class="primary" onclick={pickUp} disabled={busy}>{t.pickUp}</button>
         {:else if onCall}
-          <form onsubmit={submit}>
+          <form class={{ cue: step === "ask" && !game.thinking }} onsubmit={submit}>
             <input bind:value={draft} maxlength={MAX_QUESTION_CHARS} aria-label={t.write} placeholder={t.write} autocomplete="off" />
             <button class="quiet" disabled={!draft.trim() || game.thinking}>{t.send}</button>
           </form>
@@ -308,7 +334,7 @@
           <p>{t.noCallback}</p>
         {:else}
           {const suspect = $derived(selected)}
-          <button class="primary wide" onclick={() => dial(suspect)} disabled={busy}>
+          <button class={["primary wide", { cue: step === "call" && suspect === "nives" }]} onclick={() => dial(suspect)} disabled={busy}>
             {busy ? t.calling : t.call(PEOPLE[suspect].name)}
           </button>
         {/if}
@@ -316,10 +342,10 @@
     </section>
 
     <section class="documents" aria-label={t.documents}>
-      <p class="hint" role="status">{picked ? t.pickDocument : notice || t.pick}</p>
+      <p class="hint" role="status">{step && step !== "free" ? notice : picked ? t.pickDocument : notice || t.pick}</p>
       <div bind:this={papers}>
         {#each game.docs.toReversed() as doc (doc.id)}
-          <button class={["paper", `doc-${doc.id}`, { ready: picked }]} disabled={!active || game.thinking} onclick={() => confront(doc.id)}>
+          <button class={["paper", `doc-${doc.id}`, { ready: step === "doc" ? doc.id === game.guide?.doc : picked }]} disabled={!active || game.thinking} onclick={() => confront(doc.id)}>
             <strong>{doc.title}</strong>
             {#each doc.rows as [label, value]}
               <span class="row"><span>{label}</span><span>{value}</span></span>

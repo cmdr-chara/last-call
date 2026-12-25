@@ -43,7 +43,9 @@ export const get = query({
     const game = await ctx.db.get(args.game);
     if (!game) return null;
     const lines = await ctx.db.query("lines").withIndex("by_game", (q) => q.eq("game", args.game)).collect();
+    const firstLie = game.found.length === 0 && lines.find((line) => line.person === game.active && line.claims.some((id) => game.docs.includes(LIES[id].proof)));
     return {
+      guide: firstLie ? { line: firstLie._id, doc: LIES[firstLie.claims.find((id) => game.docs.includes(LIES[id].proof))!].proof } : undefined,
       status: game.status, endsAt: game.endsAt, mistakes: game.mistakes,
       active: game.active, ringing: game.ringing, callNumber: game.callNumber,
       found: game.found.length, lies: Object.keys(LIES).length,
