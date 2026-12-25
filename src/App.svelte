@@ -11,7 +11,7 @@
   import Phone from "./Phone.svelte";
   import Wave from "./Wave.svelte";
 
-  const convex = new ConvexClient(import.meta.env.VITE_CONVEX_URL);
+  const convex = new ConvexClient(import.meta.env.DEV ? location.origin : import.meta.env.VITE_CONVEX_URL);
 
   let lang = $state<Lang>(navigator.language.startsWith("it") ? "it" : "en");
   let callId = $state<Id<"calls">>();
