@@ -9,7 +9,7 @@
  */
 
 import type * as calls from "../calls.js";
-import type * as nives from "../nives.js";
+import type * as story from "../story.js";
 import type * as voice from "../voice.js";
 
 import type {
@@ -20,7 +20,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   calls: typeof calls;
-  nives: typeof nives;
+  story: typeof story;
   voice: typeof voice;
 }>;
 
