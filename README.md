@@ -4,7 +4,7 @@ A detective game played over the phone. Ettore Vani, caretaker of the Teatro Arg
 
 ![A call with Nives Corsi, with a statement selected and two documents on the desk](docs/call.png)
 
-Playable in English and Italian. Questions can also be typed.
+Play it at https://cmdr-chara.github.io/last-call/, in English or Italian. Questions can also be typed.
 
 ## How it works
 
