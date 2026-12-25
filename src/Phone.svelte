@@ -11,7 +11,7 @@
   });
 </script>
 
-<svg class={["phone", { lifted }]} viewBox="0 0 760 560" role="img" aria-label={label}>
+<svg class={["telephone", { lifted }]} viewBox="0 0 760 560" role="img" aria-label={label}>
   <ellipse cx="400" cy="512" rx="330" ry="24" fill="#0b2322" />
   <path class="cord" d={cord} />
   <path fill="#9d2a1b" d="M150 470h460l12 28q2 14-14 14H152q-16 0-14-14z" />

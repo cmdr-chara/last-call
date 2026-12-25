@@ -26,7 +26,7 @@ button:disabled { cursor: default; }
 .case .primary { min-height: 60px; min-width: 11rem; padding: 0 32px; font-size: 1.25rem; }
 .case .notice { min-height: 1.5em; margin-top: 12px; font-size: 1rem; color: var(--lamp); }
 .language { position: absolute; top: 24px; right: clamp(24px, 4vw, 72px); }
-.phone { position: absolute; z-index: -1; right: clamp(0px, 3vw, 64px); bottom: 5vh; height: min(58vh, 44vw); overflow: visible; }
+.telephone { position: absolute; z-index: -1; right: clamp(0px, 3vw, 64px); bottom: 5vh; height: min(58vh, 44vw); overflow: visible; }
 .cord, .wave path { fill: none; stroke: var(--phone); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .wave path { stroke: var(--lamp); stroke-width: 2.5; }
 .handset { transform-origin: 620px 150px; transition: transform .45s cubic-bezier(.2, .9, .3, 1); }
@@ -79,7 +79,7 @@ time.late { color: var(--lamp); }
   .case { margin-top: 24px; }
   .case p { font-size: 1.1rem; }
   .case .goal { margin-bottom: 20px; }
-  .phone { position: static; flex: none; align-self: flex-end; margin: auto -36px 0 0; height: min(34vh, 78vw); }
+  .telephone { position: static; flex: none; align-self: flex-end; margin: auto -36px 0 0; height: min(34vh, 78vw); }
   .desk { padding: 12px; gap: 12px; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
   .desk header { flex-wrap: wrap; gap: 8px; }
   .wave { order: 1; flex: 0 0 100%; height: 30px; }
