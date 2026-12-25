@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM"], "types": ["node"], "strict": true, "noEmit": true,
+    "skipLibCheck": true, "isolatedModules": true
+  },
+  "include": ["./**/*"], "exclude": ["./_generated"]
+}
