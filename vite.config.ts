@@ -6,7 +6,6 @@ export default defineConfig(({ mode }) => ({
   server: {
     port: 5199,
     host: "127.0.0.1",
-    allowedHosts: [".preview.devinapps.com"],
     proxy: { "/api": { target: loadEnv(mode, ".").VITE_CONVEX_URL, changeOrigin: true, ws: true } },
   },
 }));
